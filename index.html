@@ -345,7 +345,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <p class="text-[10px] font-extrabold text-yellow-600 dark:text-yellow-400 uppercase tracking-wider">Produção Solar por mês</p>
-                            <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Solar 03 (amarelo) × Solar 55 (verde)</p>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Produção do Solar 55</p>
                         </div>
                         <span class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-yellow-500 dark:text-yellow-400 flex items-center justify-center text-xs"><i class="fa-solid fa-sun"></i></span>
                     </div>
@@ -810,7 +810,7 @@
 
             const ultimo = medicoes[medicoes.length - 1];
             const penultimo = medicoes.length > 1 ? medicoes[medicoes.length - 2] : null;
-            const solarGeradoTotal = penultimo ? Math.max(0, (ultimo.solar03 - penultimo.solar03) + (ultimo.solar55 - penultimo.solar55)) : 0;
+            const solarGeradoTotal = penultimo ? Math.max(0, ultimo.solar55 - penultimo.solar55) : 0;
 
             document.getElementById('picoAgua').innerText = `${formatarNumero(maiorAgua, 2)} L (${dataMaiorAgua})`;
             document.getElementById('barraAgua').style.width = Math.min(100, (maiorAgua / 3000) * 100) + '%';
@@ -947,7 +947,6 @@
             criar('grafGas', 'bar', [barra('Gás', serie('gas'), COR_GAS)], 'm³', 2);
             criar('grafEnel', 'bar', [barra('ENEL', serie('enel'), COR_ENEL)], 'kWh', 0);
             criar('grafSolar', 'bar', [
-                barra('Solar 03', serie('solar03'), COR_SOLAR03),
                 barra('Solar 55', serie('solar55'), COR_SOLAR55)
             ], 'kWh', 0);
 
@@ -1120,7 +1119,7 @@
 
 ☀️ *Solar 03 (Chave 06)*
 • Leitura: ${formatarNumero(ultimo.solar03, 0)}
-• Geração: *${formatarNumero(cSolar03, 0)}*
+• Consumo: *${formatarNumero(cSolar03, 0)} kWh*
 
 ☀️ *Solar 55 (Chave 06)*
 • Leitura: ${formatarNumero(ultimo.solar55, 0)}
